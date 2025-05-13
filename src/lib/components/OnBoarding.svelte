@@ -17,19 +17,19 @@
 		if (logo) {
 			const isDarkMode = document.documentElement.classList.contains('dark');
 
-			if (isDarkMode) {
-				const darkImage = new Image();
-				darkImage.src = '/static/favicon-dark.png';
+			// if (isDarkMode) {
+			// 	const darkImage = new Image();
+			// 	darkImage.src = '/static/favicon-dark.png';
 
-				darkImage.onload = () => {
-					logo.src = '/static/favicon-dark.png';
-					logo.style.filter = ''; // Ensure no inversion is applied if splash-dark.png exists
-				};
+			// 	darkImage.onload = () => {
+			// 		logo.src = '/static/favicon-dark.png';
+			// 		logo.style.filter = ''; // Ensure no inversion is applied if splash-dark.png exists
+			// 	};
 
-				darkImage.onerror = () => {
-					logo.style.filter = 'invert(1)'; // Invert image if splash-dark.png is missing
-				};
-			}
+			// 	darkImage.onerror = () => {
+			// 		logo.style.filter = 'invert(1)'; // Invert image if splash-dark.png is missing
+			// 	};
+			// }
 		}
 	}
 
