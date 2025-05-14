@@ -50,7 +50,17 @@
 	  goto(redirectPath);
 	};
   
+	const validateCaptcha = () => {
+		const response = window.grecaptcha?.getResponse();
+		if (!response) {
+			toast.error($i18n.t('Please complete the reCAPTCHA verification'));
+			return false;
+		}
+		return true;
+	};
+  
 	const signInHandler = async () => {
+	  if (!validateCaptcha()) return;
 	  const sessionUser = await userSignIn(email, password).catch((err) => {
 		toast.error(`${err}`);
 		return null;
@@ -59,6 +69,7 @@
 	};
   
 	const signUpHandler = async () => {
+	  if (!validateCaptcha()) return;
 	  const sessionUser = await userSignUp(
 		name,
 		email,
@@ -72,6 +83,7 @@
 	};
   
 	const ldapSignInHandler = async () => {
+	  if (!validateCaptcha()) return;
 	  const sessionUser = await ldapUserSignIn(ldapUsername, password).catch((err) => {
 		toast.error(`${err}`);
 		return null;
@@ -238,7 +250,7 @@
 		<div class="flex justify-between text-sm text-gray-400">
 		  {#if $config?.features.enable_signup && mode === 'signin' && !onboarding}
 			<div>
-			  Don’t have an account?
+			  Don't have an account?
 			  <button class="underline ml-1" on:click={() => (mode = 'signup')}>
 				Sign up
 			  </button>
