@@ -173,7 +173,7 @@
 		  <div
 			
 		  >
-		  <img id="logo" src={logo} alt="GovGPT logo"  />
+		  <img class="w-60 h-60" id="logo" src={logo} alt="GovGPT logo"  />
 
 		  </div>
 		  <h1 class="mt-6 text-3xl font-semibold">
